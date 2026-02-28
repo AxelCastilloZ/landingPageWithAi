@@ -1,0 +1,612 @@
+/* ===================================================
+   BURGER BEAST - STYLES
+   Paleta: Rústico y cálido (madera, naranja, marrón)
+   =================================================== */
+
+/* ===== VARIABLES ===== */
+:root {
+    --wood-dark: #3B2314;
+    --wood-medium: #5C3A21;
+    --wood-light: #8B5E3C;
+    --orange-fire: #E8631A;
+    --orange-warm: #F28C38;
+    --cream: #FFF5E6;
+    --cream-dark: #F0DCC0;
+    --charcoal: #2A1F14;
+    --gold: #D4A24E;
+    --red-ketchup: #C62828;
+    --green-lettuce: #558B2F;
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+}
+
+/* ===== GRAIN TEXTURE OVERLAY ===== */
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ===== NAVBAR ===== */
+.navbar-beast {
+    background: var(--wood-dark);
+    padding: 1rem 0;
+    border-bottom: 4px solid var(--orange-fire);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s ease;
+}
+
+.navbar-beast .brand {
+    font-family: 'Passion One', cursive;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--orange-fire);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-beast .brand .icon-flame {
+    font-size: 1.8rem;
+    animation: flicker 1.5s infinite alternate;
+}
+
+.navbar-beast .nav-link {
+    font-family: 'Lora', serif;
+    color: var(--cream) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color 0.3s;
+    padding: 0.5rem 1rem !important;
+}
+
+.navbar-beast .nav-link:hover {
+    color: var(--orange-fire) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--orange-fire) !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ===== HERO ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 35, 20, 0.92) 0%,
+            rgba(92, 58, 33, 0.85) 40%,
+            rgba(232, 99, 26, 0.75) 100%
+        ),
+        url('https://placehold.co/1920x1080/3B2314/3B2314') center/cover;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 80%, rgba(232, 99, 26, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(212, 162, 78, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--cream), transparent);
+    pointer-events: none;
+}
+
+.hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 0.4rem 1.5rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 1s ease-out;
+}
+
+.hero h1 {
+    font-family: 'Passion One', cursive;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 1s ease-out 0.2s both;
+    text-shadow: 3px 3px 0 var(--orange-fire), 6px 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.hero h1 span {
+    color: var(--orange-fire);
+    display: block;
+    font-size: 0.55em;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.hero-description {
+    font-family: 'Lora', serif;
+    font-size: 1.2rem;
+    color: var(--cream-dark);
+    max-width: 550px;
+    margin: 1.5rem auto 2rem;
+    line-height: 1.8;
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Passion One', cursive;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: linear-gradient(135deg, var(--orange-fire), var(--orange-warm));
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 25px rgba(232, 99, 26, 0.4);
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.hero-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 35px rgba(232, 99, 26, 0.5);
+    color: var(--charcoal);
+}
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    animation: bounce 2s infinite;
+}
+
+.hero-scroll-indicator i {
+    font-size: 1.8rem;
+    color: var(--gold);
+    opacity: 0.6;
+}
+
+/* ===== SECTION COMMON ===== */
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-family: 'Passion One', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--wood-dark);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    color: var(--wood-light);
+    text-align: center;
+    margin-bottom: 3.5rem;
+    font-style: italic;
+}
+
+.divider {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, var(--orange-fire), var(--gold));
+    margin: 1rem auto 1.5rem;
+    border-radius: 2px;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about-section {
+    background: var(--cream);
+    position: relative;
+}
+
+.about-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(139, 94, 60, 0.03) 40px,
+        rgba(139, 94, 60, 0.03) 41px
+    );
+    pointer-events: none;
+}
+
+.about-card {
+    background: var(--wood-dark);
+    border-radius: 20px;
+    padding: 3rem;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(59, 35, 20, 0.3);
+}
+
+.about-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(232, 99, 26, 0.15), transparent 70%);
+    pointer-events: none;
+}
+
+.about-card h3 {
+    font-family: 'Passion One', cursive;
+    font-size: 2rem;
+    color: var(--orange-fire);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.about-card p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--cream-dark);
+}
+
+.about-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Passion One', cursive;
+    font-size: 2.5rem;
+    color: var(--orange-fire);
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-top: 0.3rem;
+}
+
+/* ===== MENU SECTION ===== */
+.menu-section {
+    background: linear-gradient(175deg, var(--cream) 0%, var(--cream-dark) 100%);
+    position: relative;
+}
+
+.menu-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(232, 99, 26, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(212, 162, 78, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* ===== MENU CARDS ===== */
+.menu-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(59, 35, 20, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    position: relative;
+    border: 1px solid rgba(139, 94, 60, 0.1);
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(59, 35, 20, 0.2);
+}
+
+.menu-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.menu-card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--red-ketchup);
+    color: white;
+    font-family: 'Passion One', cursive;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 10px rgba(198, 40, 40, 0.3);
+}
+
+.menu-card-body {
+    padding: 1.5rem;
+}
+
+.menu-card-name {
+    font-family: 'Passion One', cursive;
+    font-size: 1.6rem;
+    color: var(--wood-dark);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.menu-card-desc {
+    font-size: 0.92rem;
+    color: var(--wood-light);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 2px dashed rgba(139, 94, 60, 0.15);
+}
+
+.menu-price {
+    font-family: 'Passion One', cursive;
+    font-size: 1.8rem;
+    color: var(--orange-fire);
+}
+
+.menu-order-btn {
+    background: var(--wood-dark);
+    color: var(--cream);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-family: 'Passion One', cursive;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.menu-order-btn:hover {
+    background: var(--orange-fire);
+    transform: scale(1.05);
+}
+
+/* ===== CTA BANNER ===== */
+.cta-banner {
+    background:
+        linear-gradient(
+            135deg,
+            var(--wood-dark) 0%,
+            var(--wood-medium) 50%,
+            var(--orange-fire) 100%
+        );
+    padding: 5rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-banner::before {
+    content: '🔥';
+    position: absolute;
+    font-size: 15rem;
+    top: 50%;
+    left: -5%;
+    transform: translateY(-50%);
+    opacity: 0.05;
+}
+
+.cta-banner::after {
+    content: '🍔';
+    position: absolute;
+    font-size: 12rem;
+    top: 50%;
+    right: -3%;
+    transform: translateY(-50%);
+    opacity: 0.05;
+}
+
+.cta-banner h2 {
+    font-family: 'Passion One', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--cream);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.cta-banner p {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    color: var(--cream-dark);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-style: italic;
+}
+
+.cta-banner .btn-cta {
+    font-family: 'Passion One', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--cream);
+    color: var(--wood-dark);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+}
+
+.cta-banner .btn-cta:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--charcoal);
+    color: var(--cream-dark);
+    padding: 3rem 0 1.5rem;
+}
+
+footer .brand-footer {
+    font-family: 'Passion One', cursive;
+    font-size: 1.8rem;
+    color: var(--orange-fire);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: rgba(255, 245, 230, 0.5);
+    margin-top: 0.5rem;
+}
+
+footer .social-links a {
+    color: var(--cream-dark);
+    font-size: 1.3rem;
+    margin: 0 0.5rem;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+footer .social-links a:hover {
+    color: var(--orange-fire);
+}
+
+footer hr {
+    border-color: rgba(255, 245, 230, 0.1);
+    margin: 1.5rem 0;
+}
+
+footer .copyright {
+    font-size: 0.8rem;
+    color: rgba(255, 245, 230, 0.3);
+    text-align: center;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 1rem;
+    }
+
+    .about-card {
+        padding: 2rem;
+    }
+
+    .about-stats {
+        justify-content: center;
+    }
+
+    .menu-card-img {
+        height: 180px;
+    }
+}
